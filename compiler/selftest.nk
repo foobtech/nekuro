@@ -1,0 +1,23 @@
+struct P { a: u8, b: u32, c: u64 }
+let g: u32 = 40;
+fn add(x: u64, y: u64) -> u64 { return x + y; }
+fn main() -> u64 {
+    let p: P; p.a = 250; p.b = 7; p.c = 100;
+    p.a = p.a + 10;
+    if p.a != 4 { return 1; }
+    let q: *P = &p; q.b = q.b * 6;
+    if p.b != 42 { return 2; }
+    let arr: [8]u32; let i: u64 = 0;
+    while i < 8 { arr[i] = i as u32; i = i + 1; }
+    if arr[7] + arr[3] != 10 { return 3; }
+    g = g + 2; if g != 42 { return 4; }
+    if add(p.c, 23) % 10 != 3 { return 5; }
+    let s: i64 = -20; if s / 3 != -6 || !(s < 0) { return 6; }
+    let v: u32 = 0; mmio_write(&v, 9); if mmio_read(&v) != 9 { return 7; }
+    if (1 << 5 | 3) != 35 { return 8; }
+    let w: *u32 = &arr[0]; if *(w + 5) != 5 { return 9; }
+    let n: u64 = 0;
+    while true { n = n + 1; if n < 3 { continue; } break; }
+    if n != 3 { return 10; }
+    return 0;
+}

@@ -1,0 +1,5 @@
+// Stub: metadata only until the kernel has capability grants
+@info { "ps2kbd: PS/2 keyboard driver (stub)" }
+@protocol { "not defined yet" }
+
+fn main() -> u64 { return 0; }
