@@ -1,0 +1,7 @@
+// Stub: metadata only until the kernel has capability grants
+@info { "wifi: Wi-Fi driver (stub)" }
+@protocol { "not defined yet" }
+
+// Planned: scan networks, connect (WPA2), and expose a link to net.c.
+// Wi-Fi is not supported yet; this is a placeholder for future work.
+fn main() -> u64 { return 0; }
